@@ -1,0 +1,50 @@
+{
+  "name": "@onese/book-reader",
+  "version": "2.7.0",
+  "description": "AuraBot 图书阅读模块：投喂书籍自动切分入库，机器人按人设后台阅读并写下读后感与记忆。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build && node test/book-reader.test.mjs"
+  },
+  "keywords": [
+    "aurabot",
+    "plugin",
+    "book",
+    "reader"
+  ],
+  "license": "MIT",
+  "author": "onese",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sence2018/aurabot-book-reader.git"
+  },
+  "homepage": "https://github.com/sence2018/aurabot-book-reader#readme",
+  "bugs": "https://github.com/sence2018/aurabot-book-reader/issues",
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.6.3"
+  },
+  "aurabot": {
+    "displayName": "图书阅读",
+    "description": "发送 txt/md 即可投喂，自动切分成段；模型可列书、看目录、按段或区间阅读、检索，并记住读到哪里与感想。",
+    "category": "content",
+    "capabilities": [
+      "plugin-config"
+    ],
+    "api": 3,
+    "platforms": [
+      "*"
+    ]
+  }
+}
